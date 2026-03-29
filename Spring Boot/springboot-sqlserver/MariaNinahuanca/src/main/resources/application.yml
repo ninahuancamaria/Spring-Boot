@@ -1,0 +1,23 @@
+server:
+  port: ${PORT:8085}  # Valor por defecto si PORT no está configurado
+  url: ${SERVER_URL:http://localhost:8085}  # Valor por defecto si SERVER_URL no está configurado
+
+spring:
+  datasource:
+    url: jdbc:sqlserver://localhost:1433;databaseName=SQLBASE;encrypt=true;trustServerCertificate=true  ## Cambiar "model" por tu base de datos
+    username: sa          ## Cambiar por tu usuario
+    password: Nina1234! ## Cambiar por tu contraseña
+    driver-class-name: com.microsoft.sqlserver.jdbc.SQLServerDriver
+  jpa:
+    hibernate:
+      ddl-auto: update  # Puede ser 'create', 'update', 'validate' o 'none'
+    show-sql: false  # Puede true o false, para ver las consultas SQL en consola
+    open-in-view: false  # Deshabilita open-in-view para evitar consultas durante renderizado de vistas
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html # Ruta para acceder a Swagger UI: http://localhost:8085/swagger-ui.html
